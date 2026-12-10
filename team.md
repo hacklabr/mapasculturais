@@ -5,6 +5,7 @@
      Versioned in the repository: visible to whoever has access to it. -->
 <!-- Gerado no setup (J12) em 2026-08-17; papéis confirmados pelo humano. -->
 <!-- Atualizado em triagem 2026-08-26: desenvolvedores @israelmelo e @erleibiazzio; product @cesardelucca. -->
+<!-- Atualizado em triagem 2026-12-10: lubiast sem papel (fora do mapa). -->
 
 ## People
 
@@ -49,3 +50,4 @@
 Colaboradores do repositório sem papel atribuído no fluxo:
 - decisão de 2026-08-17: `leopiccionia`, `carolinasouza0`, `everaldomatias`, `jacsonp`, `oseiashl`, `marinarcruz`.
 - decisão de 2026-08-21: `rafaelchavesfreitas`.
+- 2026-12-10 (triagem): `lubiast` — colaborador sem papel atribuído e sem histórico de tarefas; aguardando definição do humano.
