@@ -65,6 +65,23 @@ app.component('opportunity-appeal-phase-config' , {
     },
 
     methods: {
+        // The canonical appeal phase reference is opportunity.appealPhase on an evaluation phase and
+        // phase.appealPhase otherwise (the same target as the createAppealPhase POST). On an
+        // evaluation phase, phase.appealPhase is a legacy mirror the server also sends: kept in
+        // sync, never the source of truth.
+        setAppealPhaseRef(value) {
+            const isEvaluationPhase = this.phase?.__objectType === 'evaluationmethodconfiguration';
+            const target = isEvaluationPhase ? this.phase.opportunity : this.phase;
+
+            if (target) {
+                target.appealPhase = value;
+            }
+
+            if (isEvaluationPhase) {
+                this.phase.appealPhase = value;
+            }
+        },
+
         async createAppealPhase() {
             this.processing = true;
             const messages = useMessages();
@@ -80,7 +97,7 @@ app.component('opportunity-appeal-phase-config' , {
                     this.phaseData = data;
 
                     this.entity = Entity.fromJson(data);
-                    this.phase.appealPhase = this.entity;
+                    this.setAppealPhaseRef(this.entity);
                     this.processing = false;
         
                     messages.success(this.text('Fase de recurso criada com sucesso'));
@@ -134,12 +151,7 @@ app.component('opportunity-appeal-phase-config' , {
                 // mantém entidade já carregada das fases
             }
 
-            if (this.phase?.appealPhase) {
-                this.phase.appealPhase = this.entity;
-            }
-            if (this.phase?.opportunity?.appealPhase) {
-                this.phase.opportunity.appealPhase = this.entity;
-            }
+            this.setAppealPhaseRef(this.entity);
         },
 
         async deleteAppealPhase() {
@@ -150,6 +162,7 @@ app.component('opportunity-appeal-phase-config' , {
             try {
                 this.entity = null;
                 await entity.destroy();
+                this.setAppealPhaseRef(null);
                 messages.success(this.text('Fase de recurso excluída com sucesso'));
                 
             } catch (error) {
