@@ -51,3 +51,14 @@ Os seis critérios de aceite da demanda (CA-22 a CA-27), conferidos um a um na t
 
 ## Critérios (aplicados ao PRD vivo)
 CA-22 a CA-27 — ver RF-A37 em [prd.md](../../reference/prd.md). Jornada afetada: J8 (montagem do edital), passo 3, em [jornadas.md](../../reference/jornadas.md).
+
+## Adendo (2026-12-10) — decisão após a avaliação de viabilidade (#169)
+
+Registro datado; o texto acima não é reescrito. Decisões da pessoa autora, tomadas com base na avaliação de viabilidade publicada em #169:
+
+1. **Corte de escopo:** o item 3 de "O que muda" (Expandir/Diminuir em todas as seções internas) sai desta rodada e segue como entrega própria. Ficam nesta rodada os itens 1 e 2 — bloco de datas no topo e recurso por checkbox. Estimativa revisada: 1,5–2,5 dias assistidos (a avaliação estimou 3–5 dias com os três objetivos juntos).
+2. **Premissa A (reduzida):** o bloco de datas nasce **aberto** e pode ser recolhido; as seções que já são accordion continuam como estão. Com o corte do item 3, nenhuma outra seção nova vira accordion nesta rodada.
+3. **Premissa E (reescrita):** em fluxo contínuo, a criação do recurso fica oculta na avaliação **e também na publicação final** — alinhada à regra do servidor, que recusa a criação de recurso em fluxo contínuo (`src/modules/OpportunityAppealPhase/Module.php:168-170`). O corpo do recurso permanece exibido quando já houver recurso.
+4. **Registrado à parte:** a divergência de condições no componente do recurso em fluxo contínuo (resumo de datas × campo de término) segue como issue própria.
+
+Os critérios desta rodada passam a ser CA-22 a CA-25 e CA-27; CA-26 fica reservado para a entrega própria.
