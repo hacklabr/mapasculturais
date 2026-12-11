@@ -1,0 +1,13 @@
+/**
+ * opportunity-phase-dates-block (#177, R10): "Datas" accordion, open by default,
+ * at the top of the phase configuration. The component only wraps slot content,
+ * so the mc-accordion base is left untouched. This file is enqueued automatically
+ * by the component mechanism.
+ */
+
+/* Outside a grid the global [class*="col-"] { float: left } rule shrinks the root
+   to its content (see execution-term-config/style.css). Full width keeps the
+   accordion aligned with the other sections of the page. */
+.opportunity-phase-dates-block {
+    width: 100%;
+}
