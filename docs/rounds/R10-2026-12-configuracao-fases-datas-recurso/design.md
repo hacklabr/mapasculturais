@@ -92,7 +92,7 @@ status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos 
 
 ### 2.5 Limpeza das referências após a exclusão
 
-- **Decisão:** `deleteAppealPhase` chama `setAppealPhaseRef(null)` só depois do `destroy()` bem-sucedido. Em erro, a referência fica como está (a entidade local já é restaurada, `OAPC/script.js:155-158`).
+- **Decisão:** `deleteAppealPhase` chama `setAppealPhaseRef(undefined)` só depois do `destroy()` bem-sucedido. Em erro, a referência fica como está (a entidade local já é restaurada, `OAPC/script.js:155-158`). *(Ajuste de 2026-12-11, vindo da revisão de código da #176: `undefined` em vez de `null`, para não enviar `appealPhase: null` no próximo salvamento da fase — desvio 1 de `deviations.md`.)*
 - **Justificativa (V):** `destroy()` só faz DELETE e `removeFromLists()` (`src/modules/Components/assets/js/components-base/Entity.js:710-722`); nada limpa `phase.appealPhase` nem `phase.opportunity.appealPhase`. Com a checkbox derivando dessa referência, a limpeza deixa de ser opcional.
 - **Efeito (I):** o mini-card (`OPC/opportunity-phases-config/template.php:86`) e a classe de coluna (`OPC/opportunity-phase-publish-date-config/template.php:32`) leem a mesma referência e passam a reagir na hora. Nenhum template do stepper muda, então cabe no "ajuste mínimo de sincronização". Some também a reexibição do recurso excluído ao reabrir a fase (`OAPC/script.js:95-105`). Na criação, hoje `:83` grava só em `phase.appealPhase`, que o stepper não lê na fase de avaliação (ele lê `item.opportunity.appealPhase`, `OPC/opportunity-phases-config/script.js:113`); com o helper, o mini-card passa a aparecer logo após criar.
 - **O que muda:** uma linha em `deleteAppealPhase`, mais o helper de 2.1.
