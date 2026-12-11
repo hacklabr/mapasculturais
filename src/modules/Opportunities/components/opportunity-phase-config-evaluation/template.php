@@ -32,7 +32,7 @@ $evaluation_methods = $app->getRegisteredEvaluationMethods();
 <mc-card> 
     <div class="evaluation-step grid-12">
 
-        <!-- Dates first: phase dates, results publication and the appeal phase dates/checkbox -->
+        <!-- Dates first: phase dates, publication date and the appeal phase dates/checkbox -->
         <opportunity-phase-dates-block>
             <div class="grid-12 col-12">
                 <entity-field :entity="phase" prop="name" :autosave="3000" classes="col-12" label="<?= i::esc_attr__('Título') ?>" hide-required></entity-field>
@@ -41,7 +41,7 @@ $evaluation_methods = $app->getRegisteredEvaluationMethods();
                 <entity-field v-if="phase.opportunity?.isReportingPhase" :entity="phase.opportunity" prop="allow_proponent_response" :autosave="3000" classes="col-12"></entity-field>
             </div>
 
-            <opportunity-phase-publish-date-config :phase="phase.opportunity" :phases="phases" hide-button hide-description></opportunity-phase-publish-date-config>
+            <opportunity-phase-publish-date-config :phase="phase.opportunity" :phases="phases" show-only-dates hide-button hide-description></opportunity-phase-publish-date-config>
 
             <opportunity-appeal-phase-dates :phase="phase" :phases="phases" :busy="appealBusy" @create="createAppeal" @remove="removeAppeal"></opportunity-appeal-phase-dates>
         </opportunity-phase-dates-block>
@@ -118,6 +118,8 @@ $evaluation_methods = $app->getRegisteredEvaluationMethods();
         </section>
         
         <opportunity-phase-config-status :phase="phase.opportunity"></opportunity-phase-config-status>
+
+        <opportunity-phase-publish-date-config :phase="phase.opportunity" :phases="phases" hide-dates hide-button hide-description></opportunity-phase-publish-date-config>
 
         <template v-if="phase.evaluateSelfApplication">
             <entity-field :entity="phase" type="checkbox" prop="autoApplicationAllowed" label="<?php i::esc_attr_e('Autoaplicação de resultados')?>" :autosave="300" classes="col-12 sm:col-12"></entity-field>

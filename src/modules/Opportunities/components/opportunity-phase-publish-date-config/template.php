@@ -13,10 +13,12 @@ $this->import('
     mc-link
 ');
 ?>
-<div class="col-12">
+<div class="col-12" v-if="!showOnlyDates || datesVisible">
     <div class="grid-12 opportunity-phase-publish-date-config">
-        <h3 class="bold col-12" v-if="!hideTitle">  <?= i::__("Publicação de Resultados") ?></h3>
-        <div v-if="phase.publishedRegistrations && !firstPhase?.isContinuousFlow" class="published">
+        <!-- Two parts: the publication date (subtitle, date field, autoPublish and its alerts) and the actions (title, publish/unpublish buttons and the evaluation detail options) -->
+        <h4 class="bold col-12 opportunity-phase-publish-date-config__heading" v-if="showOnlyDates && datesVisible"><?= i::__('Data de publicação') ?></h4>
+        <h3 class="bold col-12" v-if="!hideTitle && !showOnlyDates && (!hideDates || actionsVisible)">  <?= i::__("Publicação de Resultados") ?></h3>
+        <div v-if="phase.publishedRegistrations && !firstPhase?.isContinuousFlow && !showOnlyDates" class="published">
             <div class="col-4">
                 <mc-confirm-button :message="text('despublicar')" @confirm="unpublishRegistration()">
                     <template #button="modal">
@@ -28,8 +30,9 @@ $this->import('
             </div>
         </div>
 
-        <div v-if="(!phase.publishedRegistrations && !firstPhase?.isContinuousFlow) || (firstPhase?.isContinuousFlow && firstPhase?.hasEndDate && phase.isLastPhase)" class="grid-12 col-12 notPublished opportunity-phase-publish-date-config__content">
-            <div class="opportunity-phase-publish-date-config__left" :class="{ 'col-6': phase.appealPhase, 'col-4': !phase.appealPhase }">
+        <!-- Never renders empty: with hideDates it only holds the publish button -->
+        <div v-if="acceptsPublishDate && (datesVisible || publishButtonVisible)" class="grid-12 col-12 notPublished opportunity-phase-publish-date-config__content">
+            <div v-if="datesVisible" class="opportunity-phase-publish-date-config__left" :class="{ 'col-6': phase.appealPhase, 'col-4': !phase.appealPhase }">
 
                 <entity-field v-if="!hideDatepicker" :key="publishTimestampFieldKey" :entity="phase" prop="publishTimestamp" :autosave="3000" @change="onPublishTimestampChange()" classes="col-4 opportunity-phase-publish-date-config__date"></entity-field>
                 
@@ -56,7 +59,7 @@ $this->import('
                     <h5 class="semibold"><?= i::__("A publicação do resultado é opcional.") ?></h5>
                 </div>
             </div>
-            <div v-if="!hideButton && firstPhase.status > 0" class="col-4">
+            <div v-if="publishButtonVisible" class="col-4">
                 <mc-confirm-button :message="text('confirmar_publicacao')" @confirm="publishRegistration()">
                     <template #button="modal">
                         <button class="button button--primary button-config" @click="modal.open()">
@@ -66,7 +69,7 @@ $this->import('
                 </mc-confirm-button>
             </div>
 
-            <entity-field v-if="!hideCheckbox" 
+            <entity-field v-if="datesVisible && !hideCheckbox"
                 :entity="phase" 
                 prop="autoPublish" 
                 type="checkbox" 
@@ -75,14 +78,14 @@ $this->import('
                 hideRequired 
                 classes="col-4 opportunity-phase-publish-date-config__checkbox"></entity-field>
 
-            <mc-alert v-if="!hideDatepicker && publishTimestampPastError" class="col-12" type="danger">
+            <mc-alert v-if="datesVisible && !hideDatepicker && publishTimestampPastError" class="col-12" type="danger">
                 <?= i::__("Esse horário já passou. Escolha um horário no futuro, por exemplo:") ?>
                 <button type="button" class="button button--primary-outline button--sm" @click="useSuggestedPublishDate()">
                     <?= sprintf(i::__("Usar %s"), "{{suggestedPublishTime}}") ?>
                 </button>
             </mc-alert>
 
-            <mc-alert v-if="!hideCheckbox" class="col-12" type="warning">
+            <mc-alert v-if="datesVisible && !hideCheckbox" class="col-12" type="warning">
                 <?= sprintf(
                         i::__("Escolha um horário no futuro para agendar a publicação automática. Exemplo: agora são %s de %s, então escolha %s ou mais tarde."),
                         "{{exampleTimeNow}}",
@@ -93,7 +96,7 @@ $this->import('
 
         </div>
         
-        <div class="col-12 grid-12" v-if="true">
+        <div class="col-12 grid-12" v-if="!showOnlyDates">
             <div class="col-12" v-if="phase.evaluationMethodConfiguration  && !phase.isAppealPhase">
                 <entity-field :entity="phase.evaluationMethodConfiguration" prop="publishEvaluationDetails" type="checkbox" :autosave="300" ></entity-field>
             </div>

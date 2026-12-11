@@ -49,7 +49,7 @@ $this->import('
 
                 <?php $this->applyTemplateHook('opportunity-data-collection-config','end')?>
             </div>
-            <opportunity-phase-publish-date-config v-if="nextPhase?.__objectType != 'evaluationmethodconfiguration'" :phase="phase" :phases="phases" :hide-title="phases[0]?.isContinuousFlow" hide-description hide-button useSealsCertification></opportunity-phase-publish-date-config>
+            <opportunity-phase-publish-date-config v-if="nextPhase?.__objectType != 'evaluationmethodconfiguration'" :phase="phase" :phases="phases" show-only-dates hide-description hide-button useSealsCertification></opportunity-phase-publish-date-config>
         </opportunity-phase-dates-block>
         <div class="opportunity-data-collection__limits col-12" v-if="phase.isFirstPhase">
                 <div class="opportunity-data-collection__fields">
@@ -109,6 +109,11 @@ $this->import('
         <template v-if="nextPhase?.__objectType != 'evaluationmethodconfiguration'">
             <div class="opportunity-data-collection__horizontal-line col-12 "></div>
             <opportunity-phase-config-status :phase="phase"></opportunity-phase-config-status>
+        </template>
+
+        <template v-if="nextPhase?.__objectType != 'evaluationmethodconfiguration' && phase.publishedRegistrations">
+            <div class="opportunity-data-collection__horizontal-line col-12 "></div>
+            <opportunity-phase-publish-date-config :phase="phase" :phases="phases" :hide-title="phases[0]?.isContinuousFlow" hide-dates hide-button hide-description useSealsCertification></opportunity-phase-publish-date-config>
         </template>
 
         <template v-if="nextPhase?.__objectType != 'evaluationmethodconfiguration'">
