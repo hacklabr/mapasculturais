@@ -17,10 +17,17 @@ do slot, e por isso enxergam as props, os computed e os methods do componente pa
   com `v-if="active"`. Recolher desmonta os campos do slot; expandir remonta os
   campos, que leem os valores da entidade. Por isso, nada que precise sobreviver
   ao recolhimento deve ter o bloco como dono: o dono do estado fica fora dele.
+- **O que se perde ao recolher:** estado local dos filhos. Hoje, o aviso "Esse
+  horário já passou" da configuração de publicação
+  (`opportunity-phase-publish-date-config`): ao reexpandir, o valor do campo
+  continua coerente (o componente já o devolveu), só o aviso não volta.
 - **Título:** o texto vai em `<span>`, não em um título de seção, porque o
   `mc-accordion` já embrulha o slot `title` em um `h3` (via `mc-title`).
 - **Estilo:** fica no `style.css` local do componente (enfileirado automaticamente
-  pelo mecanismo de componentes). A base do `mc-accordion` não é sobrescrita.
+  pelo mecanismo de componentes). A base do `mc-accordion` não é alterada; o
+  `style.css` local contém sobrescritas com escopo (largura total, linha fina no
+  cabeçalho, coluna do rótulo Expandir/Diminuir), espelhando os accordions
+  vizinhos.
 
 ## Propriedades
 
