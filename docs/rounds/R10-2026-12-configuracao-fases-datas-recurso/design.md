@@ -77,9 +77,10 @@ publicação final — OPC/opportunity-phase-config-results/template.php
 status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos (:22) · hook bottom (:25)
 ```
 
-- **Ordem e condições:** as três fases mantêm as condições atuais. Na coleta, a publicação só aparece quando a próxima fase não é de avaliação (`OPC/opportunity-phase-config-data-collection/template.php:110`), com o título oculto em fluxo contínuo (`:112`). Em fluxo contínuo sem data final, a fase final segue mostrando só os dois checkboxes de publicação (`OPC/opportunity-phase-publish-date-config/template.php:31,96-103`). Na avaliação, o `h3` "Publicação de Resultados" do próprio componente (`:18`) serve de subtítulo dentro do bloco.
+- **Ordem e condições:** as três fases mantêm as condições atuais. Na coleta, a publicação só aparece quando a próxima fase não é de avaliação (`OPC/opportunity-phase-config-data-collection/template.php:110`), com o título oculto em fluxo contínuo (`:112`). Em fluxo contínuo sem data final, a fase final segue mostrando só os dois checkboxes de publicação (`OPC/opportunity-phase-publish-date-config/template.php:31,96-103`). *(Ajuste de 2026-12-11: com o recorte desta seção, nesse cenário o bloco não traz mais a parte de publicação; as opções de detalhes ficam na seção "Publicação de Resultados", abaixo.)* Na avaliação e na fase final, a data de publicação entra no bloco sob o subtítulo "Data de publicação" *(ajuste de 2026-12-11; a versão original previa o `h3` "Publicação de Resultados" como subtítulo)*.
 - **Título da fase e `allow_proponent_response`:** ficam no bloco, na ordem de hoje. Já são o começo da mesma seção de datas (`OPC/opportunity-phase-config-data-collection/template.php:25`, `OPC/opportunity-phase-config-evaluation/template.php:36,39`); tirá-los mudaria o que os hooks `opportunity-data-collection-config:begin/end` embrulham (`:24,48`) e a posição de conteúdo injetado por plugins. O Produto confirmou em 2026-12-10 que o título fica dentro do bloco, na ordem de hoje.
 - **Hooks:** na coleta, `:begin`/`:end` continuam dentro do conteúdo do bloco; `:73`, `:84`, `bottom` (`:91`) e os do formulário (`:94-102`) não mudam. Na avaliação, a seção de datas não tem hook (`:33-42`) e os demais (`evaluation-step-header`, `{método}-config`, `seal-validators-config`, `bottom` em `:131`) ficam onde estão. Na publicação final, `bottom` (`OPC/opportunity-phase-config-results/template.php:25`) continua o último elemento, então o termo de execução segue abaixo (premissa C; `src/modules/ExecutionTerm/Module.php:176-180`).
+- **Ajuste de 2026-12-11 (esclarecimento da pessoa autora, após o teste final):** do componente de publicação, sobem para o bloco somente a data/hora e "Publicar automaticamente" (com seus avisos), sob o subtítulo "Data de publicação"; os botões Publicar/Despublicar e as opções de detalhes ficam na seção "Publicação de Resultados", abaixo, como antes. Para isso, `opportunity-phase-publish-date-config` ganha duas props opcionais (`showOnlyDates` e `hideDates`; sem elas o comportamento é o atual) e passa a ser usado em duas partes na avaliação e na publicação final; na coleta, só a parte de datas — e a instância de baixo aparece apenas quando a fase já tem resultado publicado (botão Despublicar, como antes).
 
 ### 2.4 Condições em fluxo contínuo
 
@@ -113,7 +114,7 @@ status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos 
 
 **Alterar**
 
-4. `OPC/opportunity-phase-config-data-collection/template.php`: bloco no topo; a publicação entra no bloco e as linhas `:106-113` saem de baixo; a seção de datas perde a classe de borda.
+4. `OPC/opportunity-phase-config-data-collection/template.php`: bloco no topo; a publicação entra no bloco e as linhas `:106-113` saem de baixo; a seção de datas perde a classe de borda. *(Ajuste de 2026-12-11: somente a parte de datas entra no bloco; a instância de baixo permanece quando a fase já tem resultado publicado — botão Despublicar, como antes.)*
 5. `OPC/opportunity-phase-config-evaluation/template.php` e `script.js`: bloco no topo; `:117` removido; `:126` sem `v-if` e com `ref`; cola `appealBusy`/`createAppeal`/`removeAppeal`.
 6. `OPC/opportunity-phase-config-results/template.php` e `script.js`: bloco no topo; o status (`:17`) desce; a mesma cola no script.
 7. `OAPC/template.php`: remove "Adicionar recurso" (`:28-36`); `h3` condicionado a `entity` (`:27`); remove os campos de data (`:88-91`, `:134-137`); exclusão passa a usar o partial.
@@ -121,7 +122,7 @@ status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos 
 9. `OAPC/README.md`: não existe hoje (V); nasce documentando props, a referência canônica e os dois usos por `tab`.
 10. `CHANGELOG.md`: no release, pela regra do `AGENTS.md`.
 
-**Não mudam:** stepper (`opportunity-phases-config`), `mc-accordion`, `opportunity-phase-publish-date-config`, módulo `ExecutionTerm`, backend e a aba "Inscrições e Resultados".
+**Não mudam:** stepper (`opportunity-phases-config`), `mc-accordion`, `opportunity-phase-publish-date-config`, módulo `ExecutionTerm`, backend e a aba "Inscrições e Resultados". *(Ajuste de 2026-12-11: `opportunity-phase-publish-date-config` passa a receber duas props opcionais — ver §2.3.)*
 
 **ADR: não.** O desenho só combina mecanismos já decididos (componentes servidos crus e pipeline de assets, ADR 0013 e 0014; `style.css` locais e accordions já em uso) e é reversível. A única convenção nova, a referência canônica do recurso por tipo de fase, merece uma nota em `docs/reference/arquitetura/conventions/`, não um ADR.
 
@@ -133,7 +134,7 @@ status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos 
 - **Efeito do helper (V + I):** as duas abas leem o mesmo array `$MAPAS.opportunityPhases` (`OPC/opportunity-phases-config/script.js:24-25`, `OPC/opportunity-subscribe-results/script.js:20-21`), já convertido em instâncias do SDK (`src/modules/Opportunities/assets/js/OpportunitiesAPI.js:102-112`). Na aba registrations o `mounted` grava as mesmas duas referências que grava hoje (`OAPC/script.js:137-142`), só que pelo helper. Resultado (I): criar ou excluir na config reflete no mini-card da outra aba ao alternar, sem recarregar, porque a aba inativa desmonta (`CC/mc-tab/template.php:7`, `script.js:3-6`).
 - **Mini-cards do stepper:** template e script ficam como estão (`OPC/opportunity-phases-config/template.php:86-116`, `script.js:111-121`) e passam a reagir a criar e excluir (§2.5).
 - **Hooks de extensão:** só `opportunity-data-collection-config:begin/end` (`OPC/opportunity-phase-config-data-collection/template.php:24,48`) muda de contexto: passa a ficar dentro do conteúdo do bloco, oculto quando recolhido. Não tem uso no repo (V). Os demais não mudam de posição: `:before` (`:22`), `:73`, `:84`, `bottom` (`:91`), `evaluation-step-header`, `{método}-config`, `seal-validators-config`, `bottom` da avaliação (`OPC/opportunity-phase-config-evaluation/template.php:131`) e da fase final (`OPC/opportunity-phase-config-results/template.php:25`).
-- **Componentes compartilhados:** `opportunity-phase-publish-date-config` só muda de lugar, com as mesmas props, e passa a viver dentro do bloco — em largura total, com a sobrescrita com escopo da seção 2.6 *(ajuste de 2026-12-11; a versão original previa `max-width: size(870)`, `src/themes/BaseV2/assets-src/sass/2.components/_mc-accordion.scss:29`)*; conferir as colunas `col-4/col-6` (`OPC/opportunity-phase-publish-date-config/template.php:32,34,59,76`). `mc-accordion` fica intocado, e o uso da prop `open` é o primeiro do repo (V: grep de `<mc-accordion`). `entity-field` fica intocado; cada recolher/expandir do bloco remonta os campos e soma listeners `entitySave` que nunca são removidos (`src/modules/Entities/components/entity-field/script.js:240`).
+- **Componentes compartilhados:** `opportunity-phase-publish-date-config` passa a ser usado em duas partes — datas dentro do bloco, ações abaixo — por meio de duas props opcionais *(ajuste de 2026-12-11; a versão original previa o componente inteiro dentro do bloco)* — em largura total, com a sobrescrita com escopo da seção 2.6 *(ajuste de 2026-12-11; a versão original previa `max-width: size(870)`, `src/themes/BaseV2/assets-src/sass/2.components/_mc-accordion.scss:29`)*; conferir as colunas `col-4/col-6` (`OPC/opportunity-phase-publish-date-config/template.php:32,34,59,76`). `mc-accordion` fica intocado, e o uso da prop `open` é o primeiro do repo (V: grep de `<mc-accordion`). `entity-field` fica intocado; cada recolher/expandir do bloco remonta os campos e soma listeners `entitySave` que nunca são removidos (`src/modules/Entities/components/entity-field/script.js:240`).
 
 **Riscos — atualização da seção 8 de #169**
 
@@ -164,8 +165,9 @@ status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos 
 
 | Passo | Resultado esperado | Critério |
 |---|---|---|
-| A: abrir coleta, avaliação e publicação final | O primeiro conteúdo é o bloco "Datas", aberto; na avaliação e na fase final ele traz "Publicação de Resultados", que não aparece uma segunda vez abaixo | CA-22 |
+| A: abrir coleta, avaliação e publicação final | O primeiro conteúdo é o bloco "Datas", aberto; na avaliação e na fase final ele traz "Data de publicação" (data/hora e "Publicar automaticamente"); a seção "Publicação de Resultados" abaixo mantém botões e opções de detalhes, sem a data *(ajuste de 2026-12-11)* | CA-22 |
 | A, coleta seguida de avaliação | Sem publicação na coleta, com publicação na avaliação | CA-22 |
+| Coleta seguida de publicação final, com resultado já publicado | No bloco, nada da publicação (a data não se aplica); abaixo, "Publicação de Resultados" com o botão Despublicar, como antes *(ajuste de 2026-12-11)* | CA-22 |
 | Em cada fase: Diminuir e Expandir o bloco | Recolhe e reabre sem perder valores; a fase inteira mantém o próprio Expandir/Diminuir | CA-22 |
 | A, sem recurso | Nenhuma data de recurso no bloco | CA-23 |
 | A: marcar a checkbox na avaliação | Cria o recurso, com mensagem de sucesso; as datas de "Recurso" e "Resposta do recurso" aparecem no bloco | CA-23, CA-24 |
@@ -173,7 +175,7 @@ status (:17) desce para logo abaixo do bloco · corpo do recurso (:20) · selos 
 | C: repetir na publicação final | Mesmo resultado | CA-23, CA-24 |
 | B e C: corpo do recurso abaixo | "Etapa de recurso", "Excluir recurso" e os dois accordions com resumo de datas; sem campos de data dentro deles | CA-25 |
 | D: avaliação e publicação final | Sem checkbox de recurso | CA-27 |
-| E: publicação final | Bloco só com os checkboxes de publicação, como hoje | CA-27 |
+| E: publicação final | Bloco sem a parte de publicação (a data não se aplica em fluxo contínuo sem data final); as opções de detalhes seguem na seção "Publicação de Resultados" abaixo *(ajuste de 2026-12-11; a versão original previa "só os checkboxes de publicação" no bloco)* | CA-27 |
 | F: avaliação da prestação | Bloco com Título, datas e a resposta do proponente | CA-22 |
 | R1: aba "Inscrições e Resultados" de B | Igual a hoje: recurso sem título nem botões, resumo de datas, lista de avaliações | Regressão |
 | R2: criar e depois excluir o recurso, recolhendo a fase a cada vez | O mini-card "Recurso" aparece e some sem recarregar | Regressão |

@@ -62,3 +62,9 @@ Registro datado; o texto acima não é reescrito. Decisões da pessoa autora, to
 4. **Registrado à parte:** a divergência de condições no componente do recurso em fluxo contínuo (resumo de datas × campo de término) segue como issue própria.
 
 Os critérios desta rodada passam a ser CA-22 a CA-25 e CA-27; CA-26 fica reservado para a entrega própria.
+
+## Adendo (2026-12-11) — esclarecimento após o teste final
+
+Registro datado; o texto acima não é reescrito.
+
+1. **O que sobe da publicação para o bloco de datas:** do item 2 de "O que muda", sobem somente a data/hora de publicação de resultados e a opção "Publicar automaticamente" (com seus avisos), sob o título "Data de publicação". O restante da seção "Publicação de Resultados" (botões Publicar/Despublicar e as opções de detalhes das avaliações) permanece abaixo, como estava antes. Esclarecimento da pessoa autora em 2026-12-11, registrado nas tarefas #177 e #178; o critério CA-22 não muda.
