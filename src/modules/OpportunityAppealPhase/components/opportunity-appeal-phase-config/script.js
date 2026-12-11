@@ -68,7 +68,8 @@ app.component('opportunity-appeal-phase-config' , {
         // The canonical appeal phase reference is opportunity.appealPhase on an evaluation phase and
         // phase.appealPhase otherwise (the same target as the createAppealPhase POST). On an
         // evaluation phase, phase.appealPhase is a legacy mirror the server also sends: kept in
-        // sync, never the source of truth.
+        // sync by writes, never the source of truth for them (reads may still prefer it because
+        // it carries the Entity instance).
         setAppealPhaseRef(value) {
             const isEvaluationPhase = this.phase?.__objectType === 'evaluationmethodconfiguration';
             const target = isEvaluationPhase ? this.phase.opportunity : this.phase;
@@ -162,7 +163,9 @@ app.component('opportunity-appeal-phase-config' , {
             try {
                 this.entity = null;
                 await entity.destroy();
-                this.setAppealPhaseRef(null);
+                // undefined is the "absent" state populate() leaves for an entity metadata;
+                // null would be sent as appealPhase: null in the next PATCH of the phase
+                this.setAppealPhaseRef(undefined);
                 messages.success(this.text('Fase de recurso excluída com sucesso'));
                 
             } catch (error) {
